@@ -1,0 +1,201 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════
+   LIGHT MODE TOKENS (default)
+═══════════════════════════════════════════ */
+:root {
+  --surface: #fbf9f4;
+  --surface-low: #f5f3ee;
+  --surface-container: #f0eee9;
+  --surface-high: #eae8e3;
+  --surface-highest: #e4e2dd;
+  --surface-lowest: #ffffff;
+  --primary: #775a19;
+  --primary-container: #c5a059;
+  --tertiary: #4c56af;
+  --on-surface: #1b1c19;
+  --on-surface-variant: #4e4639;
+  --outline-variant: #d1c5b4;
+  --nav-bg: rgba(251, 249, 244, 0.75);
+  --menu-overlay: rgba(251, 249, 244, 0.98);
+  --scrollbar-track: #fbf9f4;
+}
+
+/* ═══════════════════════════════════════════
+   DARK MODE TOKENS
+═══════════════════════════════════════════ */
+.dark {
+  --surface: #141210;
+  --surface-low: #1c1a17;
+  --surface-container: #221f1b;
+  --surface-high: #2a2620;
+  --surface-highest: #322e27;
+  --surface-lowest: #0e0d0b;
+  --primary: #e9c176;
+  --primary-container: #775a19;
+  --tertiary: #959efd;
+  --on-surface: #f0ece4;
+  --on-surface-variant: #c5b99e;
+  --outline-variant: rgba(197, 185, 158, 0.2);
+  --nav-bg: rgba(20, 18, 16, 0.82);
+  --menu-overlay: rgba(14, 13, 11, 0.98);
+  --scrollbar-track: #141210;
+}
+
+/* ═══════════════════════════════════════════
+   GLOBAL RESET
+═══════════════════════════════════════════ */
+* { box-sizing: border-box; padding: 0; margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: "Manrope", sans-serif;
+}
+
+[lang="ar"] body,
+[dir="rtl"] body {
+  font-family: "Noto Naskh Arabic", serif;
+}
+
+::selection { background-color: #ffdea5; color: #4e3700; }
+
+/* ═══════════════════════════════════════════
+   ARABIC / RTL UTILITIES
+═══════════════════════════════════════════ */
+.font-arabic {
+  font-family: "Noto Naskh Arabic", "Traditional Arabic", serif;
+  line-height: 1.8;
+}
+
+[dir="rtl"] .font-headline { font-family: "Noto Naskh Arabic", serif; }
+[dir="rtl"] .font-body,
+[dir="rtl"] .font-label    { font-family: "Noto Naskh Arabic", sans-serif; }
+
+/* ═══════════════════════════════════════════
+   COMPONENTS
+═══════════════════════════════════════════ */
+.glass-gold-cta {
+  background: linear-gradient(135deg, #775a19 0%, #c5a059 100%);
+}
+.dark .glass-gold-cta {
+  background: linear-gradient(135deg, #e9c176 0%, #c5a059 100%);
+}
+
+.ghost-border { border: 1px solid rgba(209, 197, 180, 0.25); }
+.dark .ghost-border { border: 1px solid rgba(197, 185, 158, 0.15); }
+
+.serif-italic { font-style: italic; font-family: "Newsreader", serif; }
+
+.glass-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.shadow-ambient { box-shadow: 0 20px 40px rgba(27, 28, 25, 0.06); }
+.dark .shadow-ambient { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); }
+
+.nav-active { border-bottom: 1px solid #c5a059; }
+
+.input-underline {
+  border: none;
+  border-bottom: 1px solid rgba(209, 197, 180, 0.6);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.3s ease;
+  background: transparent;
+}
+.input-underline:focus { border-bottom-color: #775a19; box-shadow: none; }
+.dark .input-underline { border-bottom-color: rgba(197, 185, 158, 0.3); }
+.dark .input-underline:focus { border-bottom-color: #e9c176; }
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb { background: rgba(119, 90, 25, 0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(119, 90, 25, 0.5); }
+.dark ::-webkit-scrollbar-thumb { background: rgba(233, 193, 118, 0.2); }
+
+/* ═══════════════════════════════════════════
+   PARCHMENT & TEXTURE
+═══════════════════════════════════════════ */
+.parchment-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+}
+
+/* ═══════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════ */
+@keyframes inkDrop {
+  0%   { clip-path: circle(0% at 50% 50%); opacity: 0; }
+  100% { clip-path: circle(100% at 50% 50%); opacity: 1; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spin-slow { animation: spinSlow 20s linear infinite; }
+
+.calligraphic-underline { position: relative; display: inline-block; }
+.calligraphic-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #775a19, #c5a059, transparent);
+  opacity: 0.6;
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE MENU
+═══════════════════════════════════════════ */
+.menu-overlay {
+  background: var(--menu-overlay);
+  backdrop-filter: blur(20px);
+}
+
+/* ═══════════════════════════════════════════
+   DARK MODE SURFACE OVERRIDES (Tailwind classes)
+═══════════════════════════════════════════ */
+.dark .bg-surface             { background-color: #141210 !important; }
+.dark .bg-surface-container-low     { background-color: #1c1a17 !important; }
+.dark .bg-surface-container         { background-color: #221f1b !important; }
+.dark .bg-surface-container-high    { background-color: #2a2620 !important; }
+.dark .bg-surface-container-highest { background-color: #322e27 !important; }
+.dark .bg-surface-container-lowest  { background-color: #0e0d0b !important; }
+.dark .text-on-surface          { color: #f0ece4 !important; }
+.dark .text-on-surface-variant  { color: #c5b99e !important; }
+.dark .text-primary             { color: #e9c176 !important; }
+.dark .text-tertiary            { color: #959efd !important; }
+.dark .border-outline-variant   { border-color: rgba(197,185,158,0.15) !important; }
+
+/* ═══════════════════════════════════════════
+   SMOOTH THEME TRANSITION
+═══════════════════════════════════════════ */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-duration: 0.35s;
+  transition-timing-function: ease;
+}
